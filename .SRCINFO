@@ -1,0 +1,29 @@
+pkgbase = cros-vboot-reference
+	pkgdesc = ChromiumOS verified boot reference tools and host library (libvboot_host, futility, cgpt, crossystem)
+	pkgver = 1.0.3186
+	pkgrel = 1
+	url = https://chromium.googlesource.com/chromiumos/platform/vboot_reference
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = nss
+	makedepends = pkgconf
+	depends = flashrom
+	depends = glibc
+	depends = libarchive
+	depends = libzip
+	depends = openssl
+	depends = util-linux-libs
+	optdepends = nss: PKCS#11 signing support via dlopen
+	options = staticlibs
+	options = !lto
+	source = vboot_reference::git+https://chromium.googlesource.com/chromiumos/platform/vboot_reference.git#branch=main
+	source = 0001-openssl4-deprecated-declarations.patch
+	source = 0002-libflashrom-upstream-compat.patch
+	source = 0003-hostlib-ldlibs-order.patch
+	sha256sums = SKIP
+	sha256sums = 72a878b8a367bb0daa4cd9d7de2d5b880aeaffc8a014231cb5c5bc0df2477aca
+	sha256sums = 0c126539ea0ebb2f0c9d6f33fb4e634431910e6829091b558994ed58c55b0da7
+	sha256sums = 7fdc9ed4deaf2fe33bd4467ebadd93149286e8efa629a846ea2b9f100b3b01b0
+
+pkgname = cros-vboot-reference

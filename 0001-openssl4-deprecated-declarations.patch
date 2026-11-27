@@ -1,0 +1,33 @@
+--- a/futility/Makefile.inc
++++ b/futility/Makefile.inc
+@@ -68,7 +68,7 @@
+ 
+ ${FUTIL_OBJS}: INCLUDES += -Ihost/lib21/include -Ifutility
+ 
+-ifeq ($(OPENSSL_VERSION),3)
++ifeq ($(shell [ "$(OPENSSL_VERSION)" -ge 3 ] 2>/dev/null && echo 1),1)
+ ${FUTIL_OBJS}: CFLAGS += -Wno-error=deprecated-declarations
+ endif
+ 
+--- a/host/Makefile.inc
++++ b/host/Makefile.inc
+@@ -14,7 +14,7 @@
+ HOSTLIB_UNDEF = ${BUILD}/tests/libvboot_host_undef.txt
+ 
+ # Utility-specific flags and rules
+-ifeq ($(OPENSSL_VERSION),3)
++ifeq ($(shell [ "$(OPENSSL_VERSION)" -ge 3 ] 2>/dev/null && echo 1),1)
+ CFLAGS += -Wno-error=deprecated-declarations
+ endif
+ 
+--- a/utility/Makefile.inc
++++ b/utility/Makefile.inc
+@@ -41,7 +41,7 @@
+ # Utility-specific flags and rules
+ ${BUILD}/utility/%: INCLUDES += -Iutility/include
+ 
+-ifeq ($(OPENSSL_VERSION),3)
++ifeq ($(shell [ "$(OPENSSL_VERSION)" -ge 3 ] 2>/dev/null && echo 1),1)
+ ${BUILD}/utility/%: CFLAGS += -Wno-error=deprecated-declarations
+ endif
+ 

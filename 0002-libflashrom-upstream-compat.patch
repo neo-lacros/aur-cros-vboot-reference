@@ -1,0 +1,24 @@
+--- a/host/lib/flashrom_drv.c
++++ b/host/lib/flashrom_drv.c
+@@ -437,14 +437,13 @@
+ 	if (flashrom_setup(&flashctx, &prog, NULL, prog_with_params) != VB2_SUCCESS)
+ 		return VB2_ERROR_FLASHROM;
+ 
+-	struct flashrom_flashchip_info info;
+-	flashrom_flash_getinfo(flashctx, &info);
+-
+-	*vendor = strdup(info.vendor);
+-	*name = strdup(info.name);
+-	*vid = info.manufacture_id;
+-	*pid = info.model_id;
+-	*flash_len = info.total_size * 1024;
++	ERROR("flashrom_flash_getinfo() is unsupported with upstream libflashrom.\n");
++	r = VB2_ERROR_FLASHROM;
++	(void)vendor;
++	(void)name;
++	(void)vid;
++	(void)pid;
++	(void)flash_len;
+ 
+ 	flashrom_flash_release(flashctx);
+ 	if (flashrom_programmer_shutdown(prog))

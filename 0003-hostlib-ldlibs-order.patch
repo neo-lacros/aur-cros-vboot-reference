@@ -1,0 +1,11 @@
+--- a/host/Makefile.inc
++++ b/host/Makefile.inc
+@@ -143,7 +143,7 @@
+ 	@${PRINTF} "    RM            $(subst ${BUILD}/,,$@)\n"
+ 	${Q}rm -f $@
+ 	@${PRINTF} "    LD            $(subst ${BUILD}/,,$@)\n"
+-	${Q}${LD} ${LDFLAGS} ${LDLIBS} -shared -Wl,-soname,$(subst ${BUILD}/,,$@) $^ -o $@
++	${Q}${LD} ${LDFLAGS} -shared -Wl,-soname,$(subst ${BUILD}/,,$@) $^ ${LDLIBS} -o $@
+ 
+ .PHONY: hostlib
+ hostlib: ${HOSTLIB} ${HOSTLIB_STATIC}
